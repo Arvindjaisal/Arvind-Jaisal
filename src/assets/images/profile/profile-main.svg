@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 650" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1b2c"/>
+      <stop offset="100%" stop-color="#0b0b12"/>
+    </linearGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c5cff"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#7c5cff" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#7c5cff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#2e314c" stroke-opacity="0.4" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="520" height="650" fill="url(#bg)"/>
+  <rect width="520" height="650" fill="url(#grid)"/>
+  <rect width="520" height="650" fill="url(#halo)"/>
+
+  <!-- portrait silhouette -->
+  <g transform="translate(260,260)">
+    <circle r="120" fill="url(#head)" opacity="0.95"/>
+    <circle r="120" fill="none" stroke="#fff" stroke-opacity="0.15" stroke-width="2"/>
+  </g>
+  <path d="M120 650 C 160 480, 360 480, 400 650 Z" fill="url(#head)" opacity="0.9"/>
+
+  <!-- ring accents -->
+  <circle cx="260" cy="260" r="170" fill="none" stroke="#7c5cff" stroke-opacity="0.3" stroke-width="1"/>
+  <circle cx="260" cy="260" r="210" fill="none" stroke="#22d3ee" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 6"/>
+
+  <!-- corner mark -->
+  <g transform="translate(36,36)" fill="#edf0ff" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+    <text x="0" y="14" font-size="11" letter-spacing="3" opacity="0.55">PORTRAIT · PLACEHOLDER</text>
+    <text x="0" y="40" font-size="22" font-weight="700">Arvind Jaisal</text>
+  </g>
+</svg>

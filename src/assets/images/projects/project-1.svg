@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="p1bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1227"/>
+      <stop offset="100%" stop-color="#0b0b12"/>
+    </linearGradient>
+    <linearGradient id="p1g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#7c5cff"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#p1bg)"/>
+  <!-- arches -->
+  <path d="M120 380 V250 a80 80 0 0 1 160 0 V380 Z" fill="none" stroke="url(#p1g)" stroke-width="2"/>
+  <path d="M320 380 V250 a80 80 0 0 1 160 0 V380 Z" fill="none" stroke="url(#p1g)" stroke-width="2"/>
+  <path d="M520 380 V250 a80 80 0 0 1 160 0 V380 Z" fill="none" stroke="url(#p1g)" stroke-width="2"/>
+  <line x1="60" y1="380" x2="740" y2="380" stroke="url(#p1g)" stroke-width="2"/>
+  <!-- chandelier -->
+  <line x1="400" y1="60" x2="400" y2="120" stroke="#d4af37" stroke-opacity="0.5"/>
+  <circle cx="400" cy="135" r="18" fill="#d4af37" opacity="0.4"/>
+  <circle cx="400" cy="135" r="10" fill="#fff8dc"/>
+  <!-- caption -->
+  <g transform="translate(40,440)" fill="#edf0ff" font-family="system-ui">
+    <text font-size="14" letter-spacing="2" opacity="0.55">01 · LUXURY HOTEL</text>
+    <text y="22" font-size="22" font-weight="700">The Aurelia Estate</text>
+  </g>
+</svg>

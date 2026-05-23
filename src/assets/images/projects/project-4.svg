@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="p4bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1424"/>
+      <stop offset="100%" stop-color="#0b0b12"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#p4bg)"/>
+  <!-- sidebar -->
+  <rect x="40" y="40" width="160" height="420" rx="12" fill="#11121c" stroke="#2e314c"/>
+  <g fill="#2e314c">
+    <rect x="60" y="80" width="120" height="10" rx="2"/>
+    <rect x="60" y="120" width="100" height="8" rx="2"/>
+    <rect x="60" y="148" width="120" height="8" rx="2"/>
+    <rect x="60" y="176" width="80" height="8" rx="2"/>
+    <rect x="60" y="204" width="110" height="8" rx="2"/>
+  </g>
+  <!-- top stat cards -->
+  <g>
+    <rect x="220" y="40" width="170" height="100" rx="10" fill="#11121c" stroke="#2e314c"/>
+    <rect x="400" y="40" width="170" height="100" rx="10" fill="#11121c" stroke="#2e314c"/>
+    <rect x="580" y="40" width="180" height="100" rx="10" fill="#11121c" stroke="#2e314c"/>
+  </g>
+  <g fill="#7c5cff">
+    <text x="240" y="80" font-size="14" font-family="system-ui" opacity="0.7">Revenue</text>
+    <text x="240" y="115" font-size="22" font-family="system-ui" font-weight="700" fill="#edf0ff">$48,920</text>
+  </g>
+  <g fill="#22d3ee">
+    <text x="420" y="80" font-size="14" font-family="system-ui" opacity="0.7">Active Users</text>
+    <text x="420" y="115" font-size="22" font-family="system-ui" font-weight="700" fill="#edf0ff">12,304</text>
+  </g>
+  <g fill="#a78bfa">
+    <text x="600" y="80" font-size="14" font-family="system-ui" opacity="0.7">Conversion</text>
+    <text x="600" y="115" font-size="22" font-family="system-ui" font-weight="700" fill="#edf0ff">8.4%</text>
+  </g>
+  <!-- chart -->
+  <rect x="220" y="160" width="540" height="220" rx="10" fill="#11121c" stroke="#2e314c"/>
+  <polyline points="240,340 290,300 340,320 390,260 440,280 490,220 540,240 590,200 640,210 690,180 740,200"
+    fill="none" stroke="#7c5cff" stroke-width="3"/>
+  <polyline points="240,340 290,300 340,320 390,260 440,280 490,220 540,240 590,200 640,210 690,180 740,200 740,360 240,360"
+    fill="#7c5cff" opacity="0.15"/>
+  <polyline points="240,360 290,330 340,330 390,310 440,300 490,290 540,280 590,260 640,255 690,240 740,250"
+    fill="none" stroke="#22d3ee" stroke-width="2.5"/>
+  <g transform="translate(40,470)" fill="#edf0ff" font-family="system-ui">
+    <text font-size="14" letter-spacing="2" opacity="0.55">04 · SAAS DASHBOARD</text>
+  </g>
+</svg>

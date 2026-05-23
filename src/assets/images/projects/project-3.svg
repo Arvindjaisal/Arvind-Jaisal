@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="p3bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#161029"/>
+      <stop offset="100%" stop-color="#0b0b12"/>
+    </linearGradient>
+    <linearGradient id="p3g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c5cff"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#p3bg)"/>
+  <!-- mac-style window -->
+  <rect x="80" y="80" width="640" height="360" rx="14" fill="#11121c" stroke="#2e314c"/>
+  <g transform="translate(100,100)" fill="#2e314c">
+    <circle cx="0" cy="0" r="6"/><circle cx="20" cy="0" r="6"/><circle cx="40" cy="0" r="6"/>
+  </g>
+  <rect x="80" y="125" width="640" height="1" fill="#2e314c"/>
+  <!-- hero block -->
+  <rect x="120" y="160" width="320" height="22" rx="4" fill="url(#p3g)" opacity="0.85"/>
+  <rect x="120" y="195" width="240" height="14" rx="4" fill="#2e314c"/>
+  <rect x="120" y="216" width="280" height="14" rx="4" fill="#2e314c"/>
+  <rect x="120" y="252" width="120" height="32" rx="16" fill="url(#p3g)"/>
+  <!-- right hero blob -->
+  <circle cx="580" cy="240" r="80" fill="url(#p3g)" opacity="0.7"/>
+  <circle cx="580" cy="240" r="80" fill="none" stroke="#fff" stroke-opacity="0.15"/>
+  <!-- card grid -->
+  <g fill="#1a1b2c" stroke="#2e314c">
+    <rect x="120" y="320" width="170" height="90" rx="10"/>
+    <rect x="310" y="320" width="170" height="90" rx="10"/>
+    <rect x="500" y="320" width="170" height="90" rx="10"/>
+  </g>
+  <g transform="translate(40,440)" fill="#edf0ff" font-family="system-ui">
+    <text font-size="14" letter-spacing="2" opacity="0.55">03 · PORTFOLIO</text>
+    <text y="22" font-size="22" font-weight="700">Premium 3D Portfolio Template</text>
+  </g>
+</svg>

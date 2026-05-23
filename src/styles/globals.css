@@ -1,0 +1,232 @@
+/* ----------------------------------------------------------------------- */
+/*  globals.css                                                             */
+/*  Tailwind layer + base resets + utility classes used across components.  */
+/*  Theme colors are CSS variables, written by src/utils/seo.ts on boot.    */
+/* ----------------------------------------------------------------------- */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Default values mirror themeData.dark — overridden at runtime. */
+:root {
+  --bg: 11 11 18;
+  --bg-soft: 17 18 28;
+  --bg-card: 22 23 36;
+  --ink: 237 240 255;
+  --ink-muted: 178 184 210;
+  --ink-dim: 120 126 150;
+  --brand: 124 92 255;
+  --brand-accent: 34 211 238;
+  --brand-glow: 124 92 255;
+  --border: 46 49 76;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    background-image: radial-gradient(
+        1200px 600px at 80% -10%,
+        rgb(var(--brand) / 0.08),
+        transparent 60%
+      ),
+      radial-gradient(
+        1000px 500px at -10% 30%,
+        rgb(var(--brand-accent) / 0.06),
+        transparent 60%
+      );
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: rgb(var(--brand) / 0.35);
+    color: rgb(var(--ink));
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--brand-accent));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--bg));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--border));
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--brand) / 0.6);
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass {
+    @apply relative rounded-2xl border border-white/5 bg-bg-card/60 backdrop-blur-xl;
+    background-image: linear-gradient(
+      135deg,
+      rgb(var(--bg-card) / 0.7),
+      rgb(var(--bg-card) / 0.45)
+    );
+    box-shadow:
+      0 1px 0 0 rgb(255 255 255 / 0.04) inset,
+      0 30px 60px -30px rgb(0 0 0 / 0.7);
+  }
+  .glass-hover {
+    @apply transition-all duration-500 hover:border-white/10 hover:shadow-glow;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(
+      120deg,
+      rgb(var(--ink)) 0%,
+      rgb(var(--brand)) 50%,
+      rgb(var(--brand-accent)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Animated brand-gradient text */
+  .text-gradient-anim {
+    background: linear-gradient(
+      120deg,
+      rgb(var(--brand)) 0%,
+      rgb(var(--brand-accent)) 50%,
+      rgb(var(--brand)) 100%
+    );
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: gradient-x 8s ease infinite;
+  }
+
+  /* Primary CTA button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide;
+    @apply text-white shadow-glow transition-all duration-300;
+    background: linear-gradient(135deg, rgb(var(--brand)), rgb(var(--brand-accent)));
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 60px -10px rgb(var(--brand-glow) / 0.7);
+  }
+
+  /* Secondary CTA */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide;
+    @apply border border-white/10 bg-white/[0.03] text-ink transition-all duration-300;
+    @apply hover:border-white/20 hover:bg-white/[0.06];
+  }
+
+  /* Section padding helpers */
+  .section {
+    @apply relative w-full px-5 py-20 sm:px-8 md:py-28 lg:px-12;
+  }
+  .container-x {
+    @apply mx-auto max-w-7xl;
+  }
+
+  /* Pill / chip */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04];
+    @apply px-3 py-1 text-xs font-medium text-ink-muted;
+  }
+  .chip-brand {
+    @apply text-brand;
+    border-color: rgb(var(--brand) / 0.4);
+    background: rgb(var(--brand) / 0.08);
+  }
+
+  /* Underline grow on link */
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: '';
+    @apply absolute left-0 -bottom-0.5 h-px w-0 bg-current transition-all duration-300;
+  }
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+
+  /* Heading scale */
+  .h-display {
+    @apply font-display font-bold tracking-tight;
+    line-height: 1.04;
+  }
+
+  /* Background grid */
+  .bg-grid {
+    background-image: linear-gradient(
+        to right,
+        rgb(var(--border) / 0.18) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgb(var(--border) / 0.18) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
+  }
+
+  /* Shimmer loading bar */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(var(--brand) / 0.5) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2.5s linear infinite;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  /* Tilt prep */
+  .tilt {
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+}
+
+/* Reduced motion: disable infinite & long transitions globally. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
